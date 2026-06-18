@@ -255,9 +255,12 @@ static void _filterTooCloseCandidates(const vector< vector< Point2f > > &candida
     for(unsigned int i = 0; i < nearCandidates.size(); i++) {
         // if one of the marker has been already markerd to removed, dont need to do anything
         if(toRemove[nearCandidates[i].first] || toRemove[nearCandidates[i].second]) continue;
-        size_t perimeter1 = contoursIn[nearCandidates[i].first].size();
-        size_t perimeter2 = contoursIn[nearCandidates[i].second].size();
-        if(perimeter1 > perimeter2)
+        float area1 = cv::minAreaRect(contoursIn[nearCandidates[i].first]).size.area();
+        float area2 = cv::minAreaRect(contoursIn[nearCandidates[i].second]).size.area();
+        //size_t perimeter1 = contoursIn[nearCandidates[i].first].size();
+        //size_t perimeter2 = contoursIn[nearCandidates[i].second].size();
+        //if(perimeter1 > perimeter2)
+        if (area1 > area2)
             toRemove[nearCandidates[i].second] = true;
         else
             toRemove[nearCandidates[i].first] = true;
